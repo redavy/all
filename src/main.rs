@@ -11,6 +11,9 @@ struct CLI {
   except: Vec<String>,
 
   #[arg(long, default_value_t = false)]
+  hidden: bool,
+
+  #[arg(long, default_value_t = false)]
   gitignore: bool,
 }
 
@@ -19,7 +22,7 @@ fn main() -> Result<()> {
   
   let mut builder = WalkBuilder::new(".");
 
-  builder.hidden(true);
+  builder.hidden(!cli.hidden);
 
   if cli.gitignore {
     builder.git_ignore(true);
